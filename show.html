@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/show.css">
+    <link rel="icon" href="static/images/ububookforeatlogo.png" type="image/png">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <title>UBU Book For EAT</title>
+</head>
+
+<body>
+
+    <div class="mobile-container">
+
+        <div class="screen active" id="splash" style="justify-content: center;">
+            <div style="font-size: 50px;">🍱</div>
+            <h1>UBU</h1>
+            <h2 style="color: #64748b;">Book For EAT</h2>
+            <p>จองที่นั่งโรงอาหารง่ายๆ แค่ปลายนิ้ว</p>
+            <button class="btn btn-hover" onclick="go('login')" style="margin-top: 30px;">เริ่มต้นใช้งาน</button>
+        </div>
+
+        <div class="screen" id="login">
+
+            <div class="mb-4">
+                <button onclick="go('splash')" class="btn btn-light rounded-circle d-flex 
+                   align-items-center justify-content-center" style="width:40px; height:40px;">
+                    <i class="bi bi-arrow-left fs-5"></i>
+                </button>
+            </div>
+
+            <!-- หัวข้อ -->
+            <div class="mb-4">
+                <h2 class="fw-bold">ยินดีต้อนรับ!</h2>
+                <p class="text-muted mb-0">
+                    กรุณาเข้าสู่ระบบด้วยรหัสนักศึกษา
+                </p>
+            </div>
+
+            <!-- ฟอร์ม -->
+            <div class="d-grid gap-3">
+                <input type="text" class="form-control" placeholder="รหัสนักศึกษา">
+                <input type="password" class="form-control" placeholder="รหัสผ่าน">
+
+                <button class="btn btn-hover" onclick="go('home')">
+                    เข้าสู่ระบบ
+                </button>
+
+                <p class="text-center mb-0">
+                    ยังไม่มีบัญชี?
+                    <a href="#" onclick="go('register')" class="fw-semibold text-primary text-decoration-none">
+                        ลงทะเบียนที่นี่
+                    </a>
+                </p>
+            </div>
+
+        </div>
+
+        <div class="screen" id="register">
+            <div class="container py-0">
+
+                <div class="mb-4">
+                    <button onclick="go('login')" class="btn btn-light rounded-circle d-flex 
+                   align-items-center justify-content-center" style="width:40px; height:40px;">
+                        <i class="bi bi-arrow-left fs-5"></i>
+                    </button>
+                </div>
+
+                <h3 class="fw-bold">สมัครสมาชิก</h3>
+                <p class="text-muted">สร้างบัญชีเพื่อเริ่มใช้งาน</p>
+
+                <!-- ฟอร์ม -->
+                <div class="mt-4 d-grid gap-3">
+
+                    <input type="text" class="form-control" placeholder="ชื่อ-นามสกุล">
+
+                    <input type="text" class="form-control" placeholder="รหัสนักศึกษา">
+
+                    <input type="text" class="form-control" placeholder="คณะ">
+
+                    <input type="text" class="form-control" placeholder="สาขา">
+
+                    <input type="password" class="form-control" placeholder="รหัสผ่าน">
+
+                    <input type="password" class="form-control" placeholder="ยืนยันรหัสผ่าน">
+
+                    <button class="btn btn-hover" onclick="go('login')">
+                        สมัครสมาชิก
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+
+        <div class="screen" id="home">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h2>สวัสดี Mina! 👋</h2>
+                <div class="profile-area">
+                    <div class="profile-wrapper" onclick="toggleMenu()">
+                        <div class="profile-icon">
+                            <i class="bi bi-person-fill"></i>
+                        </div>
+                    </div>
+
+                    <div class="profile-dropdown" id="profileMenu">
+                        <div class="dropdown-paper">
+                            <a href="#" onclick="profile()" class="profile">โปรไฟล์</a>
+                            <a href="#" onclick="logout()" class="logout">ออกจากระบบ</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div
+                style="background: var(--primary-light); padding: 20px; border-radius: 20px; margin-top: 20px; text-align: left;">
+                <h3 style="margin: 0; color: var(--primary);">ค้นหาโต๊ะว่าง</h3>
+                <p style="margin: 5px 0 0 0;">ตรวจสอบสถานะแบบ Real-time</p>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px;">
+                <button class="btn btn-hover" onclick="go('canteen')">
+                    📍 ดูแผนผัง
+                </button>
+                <button class="btn btn-hover" onclick="go('canteen')">📅 จองโต๊ะ</button>
+            </div>
+        </div>
+
+        <div class="screen" id="profile">
+            <div class="container py-4">
+
+                <!-- ส่วนหัว -->
+                <div class="text-center mb-4">
+                    <div class="rounded-circle bg-primary text-white d-flex 
+                align-items-center justify-content-center mx-auto mb-2" style="width:80px; height:80px;">
+                        <i class="bi bi-person-fill fs-2"></i>
+                    </div>
+
+                    <h4 class="fw-bold mb-0">Mina</h4>
+                    <small class="text-muted">นักศึกษา</small>
+                </div>
+
+                <!-- ข้อมูล -->
+                <div class="list-group shadow-sm rounded-3">
+
+                    <div class="list-group-item d-flex justify-content-between">
+                        <span>ชื่อ</span>
+                        <span class="text-muted">Mina</span>
+                    </div>
+
+                    <div class="list-group-item d-flex justify-content-between">
+                        <span>รหัสนักศึกษา</span>
+                        <span class="text-muted">68123456789</span>
+                    </div>
+
+                    <div class="list-group-item d-flex justify-content-between">
+                        <span>คณะ</span>
+                        <span class="text-muted">คณะศิลปศาสตร์</span>
+                    </div>
+
+                    <div class="list-group-item d-flex justify-content-between">
+                        <span>สาขา</span>
+                        <span class="text-muted">อังกฤษเพื่อการสื่อสาร</span>
+                    </div>
+
+                    <div class="list-group-item d-flex justify-content-between">
+                        <span>มหาวิทยาลัย</span>
+                        <span class="text-muted">มหาวิทยาลัยอุบลราชธานี</span>
+                    </div>
+
+                </div>
+
+                <!-- ปุ่ม -->
+                <div class="d-grid mt-4">
+                    <button class="btn btn-hover" onclick="go('home')">
+                        <i class="bi bi-arrow-left me-2"></i> กลับ
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="screen" id="canteen">
+            <div style="text-align: left;">
+                <div class="mb-4">
+                    <button onclick="go('home')" class="btn btn-light rounded-circle d-flex 
+                   align-items-center justify-content-center" style="width:40px; height:40px;">
+                        <i class="bi bi-arrow-left fs-5"></i>
+                    </button>
+                </div>
+                <h2>เลือกโรงอาหาร</h2>
+            </div>
+            <button class="btn btn-outline" style="text-align: left; padding: 20px;" onclick="go('mapC1')">
+                <b>C1</b> - โรงอาหารกลาง 1
+            </button>
+            <button class="btn btn-outline" style="text-align: left; padding: 20px;" onclick="go('mapC2')">
+                <b>C2</b> - โรงอาหารกลาง 2
+            </button>
+        </div>
+
+        <div class="screen" id="mapC1">
+            <div style="text-align: left;">
+                <div class="mb-3">
+                    <button onclick="go('canteen')" class="btn btn-light rounded-circle d-flex 
+                   align-items-center justify-content-center" style="width:40px; height:40px;">
+                        <i class="bi bi-arrow-left"></i>
+                    </button>
+                </div>
+                <h2 class="mb-4">แผนผังที่นั่ง (C1)</h2>
+            </div>
+
+            <div class="status-bar">
+                <span><span class="dot green"></span>ว่าง</span>
+                <span><span class="dot yellow"></span>ใกล้เต็ม</span>
+                <span><span class="dot red"></span>เต็ม</span>
+            </div>
+
+            <div class="map">
+                <div class="seat green" onclick="selectSeat('C1-001')">01</div>
+                <div class="seat green" onclick="selectSeat('C1-002')">02</div>
+                <div class="seat yellow" onclick="selectSeat('C1-003')">03</div>
+                <div class="seat red" onclick="seatFull()">04</div>
+                <div class="seat green" onclick="selectSeat('C1-005')">05</div>
+                <div class="seat red" onclick="seatFull()">06</div>
+                <div class="seat green" onclick="selectSeat('C1-007')">07</div>
+                <div class="seat green" onclick="selectSeat('C1-008')">08</div>
+            </div>
+            <p>กรุณาเลือกโต๊ะที่คุณต้องการจอง</p>
+        </div>
+
+        <div class="screen" id="mapC2">
+            <div class="mb-3">
+                <button onclick="go('canteen')" class="btn btn-light rounded-circle d-flex 
+                   align-items-center justify-content-center" style="width:40px; height:40px;">
+                    <i class="bi bi-arrow-left"></i>
+                </button>
+            </div>
+
+            <h2 class="mb-4">แผนผังที่นั่ง (C2)</h2>
+
+            <div class="status-bar">
+                <span><span class="dot green"></span>ว่าง</span>
+                <span><span class="dot yellow"></span>ใกล้เต็ม</span>
+                <span><span class="dot red"></span>เต็ม</span>
+            </div>
+
+            <div class="map">
+                <div class="seat green" onclick="selectSeat('C2-001')">01</div>
+                <div class="seat yellow" onclick="selectSeat('C2-002')">02</div>
+                <div class="seat green" onclick="selectSeat('C2-003')">03</div>
+                <div class="seat red" onclick="seatFull()">04</div>
+                <div class="seat green" onclick="selectSeat('C2-005')">05</div>
+                <div class="seat green" onclick="selectSeat('C2-006')">06</div>
+                <div class="seat yellow" onclick="selectSeat('C2-007')">07</div>
+                <div class="seat red" onclick="seatFull()">08</div>
+            </div>
+
+            <p class="mt-3">กรุณาเลือกโต๊ะที่คุณต้องการจอง</p>
+        </div>
+
+        <div class="screen" id="confirm">
+            <h2>ยืนยันการจอง</h2>
+            <div style="background: #f1f5f9; border-radius: 20px; padding: 20px; text-align: left; margin: 20px 0;">
+                <p>📍 <b>โรงอาหาร:</b> โรงอาหารกลาง 1</p>
+                <p>🪑 <b>หมายเลขโต๊ะ:</b> <span id="confirmSeat"
+                        style="color: var(--primary); font-weight: bold;"></span></p>
+                <p>⏰ <b>เวลา:</b> 11:30 - 12:00 น.</p>
+                <p>👥 <b>จำนวน:</b> 1-4 ท่าน</p>
+            </div>
+            <button class="btn btn-hover" onclick="go('success')">ยืนยันการจอง</button>
+            <button class="btn btn-outline" onclick="go('canteen')">ยกเลิก</button>
+        </div>
+
+        <div class="screen" id="success" style="justify-content: center;">
+            <div class="success-check">✓</div>
+            <h2>จองสำเร็จ!</h2>
+            <p>รหัสการจองของคุณคือ <b>#EAT-99B</b></p>
+            <p>กรุณาไปที่โต๊ะภายใน 5 นาที</p>
+            <button class="btn btn-hover" onclick="go('home')" style="margin-top: 30px;">กลับหน้าหลัก</button>
+        </div>
+
+    </div>
+
+
+    <script src="static/js/show.js"></script>
+
+</body>
+
+</html>
